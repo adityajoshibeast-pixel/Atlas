@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATLAS — a field guide to sky &amp; screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B1420;
+    --panel:#12202E;
+    --panel-2:#1B2C3D;
+    --line:#24384A;
+    --text:#EDEFF2;
+    --muted:#8494A6;
+    --sky:#E8A33D;
+    --screen:#C2394B;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    min-height:100vh;
+    padding:32px 20px 80px;
+  }
+  .wrap{max-width:880px; margin:0 auto;}
+
+  header{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    flex-wrap:wrap; gap:20px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:20px; margin-bottom:28px;
+  }
+  .brand h1{
+    font-family:'Fraunces', serif; font-weight:600; font-size:2.2rem;
+    letter-spacing:0.5px;
+  }
+  .brand p{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem;
+    color:var(--muted); text-transform:uppercase; letter-spacing:1.5px;
+    margin-top:4px;
+  }
+
+  .switch{
+    display:flex; border:1px solid var(--line); border-radius:999px;
+    padding:4px; background:var(--panel); gap:4px;
+  }
+  .switch button{
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem;
+    letter-spacing:1px; text-transform:uppercase;
+    padding:9px 20px; border-radius:999px; border:none; cursor:pointer;
+    background:transparent; color:var(--muted);
+    transition:background .25s ease, color .25s ease;
+  }
+  .switch button.active.sky{ background:var(--sky); color:#1a1206; }
+  .switch button.active.screen{ background:var(--screen); color:#fff; }
+
+  .search-row{
+    display:flex; gap:10px; margin-bottom:28px;
+  }
+  .search-row input[type=text]{
+    flex:1; background:var(--panel); border:1px solid var(--line);
+    color:var(--text); font-family:'IBM Plex Mono', monospace;
+    font-size:0.95rem; padding:14px 16px; border-radius:8px;
+    outline:none; transition:border-color .2s ease;
+  }
+  .search-row input[type=text]:focus{ border-color:var(--accent, var(--sky)); }
+  .search-row button{
+    font-family:'IBM Plex Mono', monospace; font-size:0.8rem;
+    letter-spacing:1px; text-transform:uppercase;
+    padding:0 24px; border-radius:8px; border:1px solid var(--line);
+    background:var(--accent, var(--sky)); color:#1a1206; font-weight:500;
+    cursor:pointer;
+  }
+  body.screen-mode .search-row button{ color:#fff; }
+  .search-row button:disabled{ opacity:0.5; cursor:wait; }
+
+  .panel{
+    border:1px solid var(--line); border-radius:12px; background:var(--panel);
+    min-height:280px; display:flex; align-items:center; justify-content:center;
+    padding:32px;
+  }
+  .empty-state{ text-align:center; color:var(--muted); max-width:340px; }
+  .empty-state .glyph{
+    font-family:'Fraunces', serif; font-size:2.4rem; color:var(--accent, var(--sky));
+    margin-bottom:10px;
+  }
+  .empty-state p{ font-size:0.9rem; line-height:1.6; }
+
+  .result{
+    display:grid; grid-template-columns:200px 1fr; gap:32px; width:100%;
+    align-items:start;
+  }
+  @media (max-width:600px){ .result{grid-template-columns:1fr; justify-items:center;} }
+
+  .dial-wrap{ display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .dial{
+    width:180px; height:180px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .dial-inner{
+    width:148px; height:148px; border-radius:50%; background:var(--panel);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    border:1px solid var(--line);
+  }
+  .dial-value{ font-family:'Fraunces', serif; font-size:2.1rem; font-weight:600; }
+  .dial-label{
+    font-family:'IBM Plex Mono', monospace; font-size:0.68rem;
+    color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-top:2px;
+  }
+  .dial-caption{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--muted);
+    text-transform:uppercase; letter-spacing:1px; text-align:center;
+  }
+  .poster{ width:180px; border-radius:10px; border:1px solid var(--line); display:block; }
+
+  .details h2{ font-family:'Fraunces', serif; font-size:1.6rem; font-weight:600; margin-bottom:4px; }
+  .details .sub{ font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--muted); margin-bottom:18px; }
+  .readout-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .readout{ border:1px solid var(--line); border-radius:8px; padding:10px 14px; background:var(--panel-2); }
+  .readout .k{ font-family:'IBM Plex Mono', monospace; font-size:0.65rem; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
+  .readout .v{ font-family:'IBM Plex Mono', monospace; font-size:0.95rem; }
+
+  .overview{ font-size:0.9rem; line-height:1.65; color:var(--text); }
+
+  .error-state{ text-align:center; color:var(--screen); max-width:360px; font-size:0.9rem; line-height:1.6; }
+  .error-state .glyph{ font-family:'Fraunces', serif; font-size:2rem; margin-bottom:8px; }
+
+  footer{
+    text-align:center; margin-top:40px; font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem; color:var(--muted); letter-spacing:0.5px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <h1>ATLAS</h1>
+      <p>a field guide to sky &amp; screen</p>
+    </div>
+    <div class="switch">
+      <button id="btn-sky" class="active sky">Sky</button>
+      <button id="btn-screen" class="screen">Screen</button>
+    </div>
+  </header>
+
+  <div class="search-row">
+    <input type="text" id="query" placeholder="Search a city…">
+    <button id="go">Find</button>
+  </div>
+
+  <div class="panel" id="panel">
+    <div class="empty-state" id="empty">
+      <div class="glyph">☼</div>
+      <p>Type a city and press Find. Switch to Screen to search films instead.</p>
+    </div>
+  </div>
+
+  <footer>built with OpenWeatherMap + TMDB — portfolio demo</footer>
+</div>
+
+<script>
+  const state = { mode: 'sky' };
+  const panel = document.getElementById('panel');
+  const queryInput = document.getElementById('query');
+  const goBtn = document.getElementById('go');
+  const btnSky = document.getElementById('btn-sky');
+  const btnScreen = document.getElementById('btn-screen');
+
+  function setMode(mode){
+    state.mode = mode;
+    document.body.classList.toggle('screen-mode', mode === 'screen');
+    document.documentElement.style.setProperty('--accent', mode === 'screen' ? 'var(--screen)' : 'var(--sky)');
+    btnSky.classList.toggle('active', mode === 'sky');
+    btnScreen.classList.toggle('active', mode === 'screen');
+    queryInput.placeholder = mode === 'sky' ? 'Search a city…' : 'Search a film title…';
+    renderEmpty(mode === 'sky'
+      ? 'Type a city and press Find. Switch to Screen to search films instead.'
+      : 'Type a film title and press Find. Switch to Sky to search weather instead.',
+      mode === 'sky' ? '☼' : '🎞');
+  }
+  btnSky.addEventListener('click', () => setMode('sky'));
+  btnScreen.addEventListener('click', () => setMode('screen'));
+
+  function renderEmpty(text, glyph){
+    panel.innerHTML = `<div class="empty-state"><div class="glyph">${glyph}</div><p>${text}</p></div>`;
+  }
+  function renderError(text){
+    panel.innerHTML = `<div class="error-state"><div class="glyph">!</div><p>${text}</p></div>`;
+  }
+  function renderLoading(){
+    panel.innerHTML = `<div class="empty-state"><div class="glyph">…</div><p>Reading the instruments.</p></div>`;
+  }
+
+  function dialSVG(fraction, colorVar){
+    const deg = Math.max(0, Math.min(1, fraction)) * 360;
+    return `background: conic-gradient(var(${colorVar}) ${deg}deg, var(--line) ${deg}deg);`;
+  }
+
+  function weatherEmoji(main){
+    const m = (main || '').toLowerCase();
+    if (m.includes('clear')) return '☼';
+    if (m.includes('cloud')) return '☁';
+    if (m.includes('rain') || m.includes('drizzle')) return '☂';
+    if (m.includes('thunder')) return '⚡';
+    if (m.includes('snow')) return '❄';
+    if (m.includes('mist') || m.includes('fog') || m.includes('haze')) return '≋';
+    return '☼';
+  }
+
+  async function searchWeather(city){
+    renderLoading();
+    try{
+      const res = await fetch(`/api/weather?city=${encodeURIComponent(city)}`);
+      const d = await res.json();
+      if (res.status === 404){ renderError(`No station found for "${city}". Check the spelling and try again.`); return; }
+      if (res.status === 500){ renderError(d.error || 'Server is missing its weather key.'); return; }
+      if (!res.ok){ renderError('The sky did not respond. Try again in a moment.'); return; }
+      const temp = Math.round(d.main.temp);
+      const fraction = Math.max(0, Math.min(1, (temp + 10) / 50));
+      panel.innerHTML = `
+        <div class="result">
+          <div class="dial-wrap">
+            <div class="dial" style="${dialSVG(fraction, '--sky')}">
+              <div class="dial-inner">
+                <div class="dial-value">${temp}°</div>
+                <div class="dial-label">celsius</div>
+              </div>
+            </div>
+            <div class="dial-caption">${weatherEmoji(d.weather[0].main)} ${d.weather[0].description}</div>
+          </div>
+          <div class="details">
+            <h2>${d.name}${d.sys && d.sys.country ? ', ' + d.sys.country : ''}</h2>
+            <div class="sub">lat ${d.coord.lat.toFixed(2)} · lon ${d.coord.lon.toFixed(2)}</div>
+            <div class="readout-grid">
+              <div class="readout"><div class="k">Feels like</div><div class="v">${Math.round(d.main.feels_like)}°C</div></div>
+              <div class="readout"><div class="k">Humidity</div><div class="v">${d.main.humidity}%</div></div>
+              <div class="readout"><div class="k">Wind</div><div class="v">${d.wind.speed} m/s</div></div>
+              <div class="readout"><div class="k">Pressure</div><div class="v">${d.main.pressure} hPa</div></div>
+            </div>
+          </div>
+        </div>`;
+    } catch(e){
+      renderError('Could not reach the server. Check your connection and try again.');
+    }
+  }
+
+  async function searchMovie(title){
+    renderLoading();
+    try{
+      const res = await fetch(`/api/movie?title=${encodeURIComponent(title)}`);
+      const d = await res.json();
+      if (res.status === 500){ renderError(d.error || 'Server is missing its movie key.'); return; }
+      if (!res.ok){ renderError('The reel jammed. Try again in a moment.'); return; }
+      if (!d.results || d.results.length === 0){ renderError(`No film found for "${title}". Check the spelling and try again.`); return; }
+      const m = d.results[0];
+      const fraction = m.vote_average / 10;
+      const poster = m.poster_path ? `https://image.tmdb.org/t/p/w300${m.poster_path}` : null;
+      const year = m.release_date ? m.release_date.slice(0,4) : '—';
+      panel.innerHTML = `
+        <div class="result">
+          <div class="dial-wrap">
+            ${poster ? `<img class="poster" src="${poster}" alt="${m.title} poster">` : `
+            <div class="dial" style="${dialSVG(fraction, '--screen')}">
+              <div class="dial-inner">
+                <div class="dial-value">${m.vote_average.toFixed(1)}</div>
+                <div class="dial-label">/ 10</div>
+              </div>
+            </div>`}
+            ${poster ? `<div class="dial-caption">${m.vote_average.toFixed(1)} / 10 · ${m.vote_count} votes</div>` : ''}
+          </div>
+          <div class="details">
+            <h2>${m.title}</h2>
+            <div class="sub">${year}</div>
+            <div class="readout-grid">
+              <div class="readout"><div class="k">Rating</div><div class="v">${m.vote_average.toFixed(1)} / 10</div></div>
+              <div class="readout"><div class="k">Votes</div><div class="v">${m.vote_count}</div></div>
+            </div>
+            <p class="overview">${m.overview || 'No synopsis on file for this one.'}</p>
+          </div>
+        </div>`;
+    } catch(e){
+      renderError('Could not reach the server. Check your connection and try again.');
+    }
+  }
+
+  async function runSearch(){
+    const q = queryInput.value.trim();
+    if (!q) return;
+    goBtn.disabled = true;
+    if (state.mode === 'sky') await searchWeather(q);
+    else await searchMovie(q);
+    goBtn.disabled = false;
+  }
+  goBtn.addEventListener('click', runSearch);
+  queryInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') runSearch(); });
+
+  setMode('sky');
+</script>
+</body>
+</html>
