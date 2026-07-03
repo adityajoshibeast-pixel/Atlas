@@ -1,24 +1,24 @@
-// /api/movie.js
-// Runs only on Vercel's server — the browser never sees TMDB_API_KEY.
+// /api/weather.js
+// Runs only on Vercel's server — the browser never sees OWM_API_KEY.
 export default async function handler(req, res) {
-  const { title } = req.query;
+  const { city } = req.query;
 
-  if (!title) {
-    return res.status(400).json({ error: 'Missing "title" query param.' });
+  if (!city) {
+    return res.status(400).json({ error: 'Missing "city" query param.' });
   }
 
-  const key = process.env.TMDB_API_KEY;
+  const key = process.env.OWM_API_KEY;
   if (!key) {
-    return res.status(500).json({ error: 'Server is missing TMDB_API_KEY. Add it in Vercel → Settings → Environment Variables.' });
+    return res.status(500).json({ error: 'Server is missing OWM_API_KEY. Add it in Vercel → Settings → Environment Variables.' });
   }
 
   try {
     const upstream = await fetch(
-      `https://api.themoviedb.org/3/search/movie?api_key=${key}&query=${encodeURIComponent(title)}`
+      `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${key}&units=metric`
     );
     const data = await upstream.json();
     res.status(upstream.status).json(data);
   } catch (err) {
-    res.status(502).json({ error: 'Could not reach TMDB.' });
+    res.status(502).json({ error: 'Could not reach OpenWeatherMap.' });
   }
 }
